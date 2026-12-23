@@ -18,12 +18,12 @@ export default defineUserConfig({
   port: 9898,
   lang: "zh-CN",
   title: "HFwas",
-  description: "HFwas的博客",
+  description: "HFwas 的博客：云原生 DevOps 与 AI 智能体实践",
 
   head: [
       // meta
       // ["meta", { name: "robots", content: "all" }],
-      ["meta", { name: "author", content: "Guide" }],
+      ["meta", { name: "author", content: "HFwas" }],
       // ["meta", { "http-equiv": "Cache-Control", content: "no-cache, no-store, must-revalidate",},],
       // ["meta", { "http-equiv": "Pragma", content: "no-cache" }],
       // ["meta", { "http-equiv": "Expires", content: "0" }],

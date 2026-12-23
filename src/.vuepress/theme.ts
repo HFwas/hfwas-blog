@@ -32,8 +32,7 @@ export default hopeTheme({
 
   // 博客相关
   blog: {
-    description: "基于云原生的Devops工程师",
-    intro: "/intro.html",
+    description: "云原生 DevOps 工程师 · AI 智能体实践者",
     medias: {
       Email: "hfwas1024@163.com",
       GitHub: "https://github.com/HFwas",

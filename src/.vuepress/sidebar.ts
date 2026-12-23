@@ -44,6 +44,5 @@ export default sidebar({
       link: "other/",
       children: "structure",
     },
-    "intro",
   ],
 });
