@@ -7,7 +7,6 @@ export const other = arraySidebar([
         prefix: "blog/",
         collapsible: false,
         children: [
-            "00-blog-deploy.md",
             "01-domain-apply.md",
             "02-enable-https.md",
             "readme-prohibition.md",
