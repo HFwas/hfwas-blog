@@ -1,6 +1,6 @@
 ---
 title: Java
 index: false
-icon: laptop-code
+icon: /laptop-code.svg
 ---
 

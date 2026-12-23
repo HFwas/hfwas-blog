@@ -1,7 +1,7 @@
 ---
 title: 编程语言
 index: false
-icon: laptop-code
+icon: /laptop-code.svg
 category:
   - 编程语言
 ---

@@ -1,6 +1,7 @@
 ---
 home: true
 icon: home
+photoSwipe: false
 title: 基于云原生的Devops工程师
 heroImage: /ChatHFwas.avif
 heroText: HFwas

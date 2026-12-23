@@ -3,7 +3,7 @@ import { arraySidebar } from "vuepress-theme-hope";
 export const dev = arraySidebar([
     {
         text: "杂谈",
-        icon: "et-performance",
+        icon: "/performance.svg",
         prefix: "other/",
         collapsible: false,
         children: [

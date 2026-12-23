@@ -1,1 +1,17 @@
 // place your custom styles here
+
+// 预留 hero 头像与导航图标的固有尺寸，避免图片加载完成后引起布局偏移（CLS）
+.vp-hero-image {
+  aspect-ratio: 1 / 1;
+  height: 18rem;
+}
+
+.vp-nav-logo {
+  aspect-ratio: 1 / 1;
+  width: var(--navbar-line-height);
+}
+
+img.icon {
+  width: 1em;
+  height: 1em;
+}

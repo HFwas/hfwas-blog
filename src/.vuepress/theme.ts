@@ -3,14 +3,14 @@ import navbar from "./navbar.js";
 import sidebar from "./sidecar/index.ts";
 
 export default hopeTheme({
-  hostname: "https://www.hfwas.tech",
+  hostname: "https://hfwas-blog.pages.dev",
 
   author: {
     name: "HFwas",
-    url: "https://www.hfwas.tech",
+    url: "https://hfwas-blog.pages.dev",
   },
 
-  iconAssets: "fontawesome-with-brands",
+  // 站点图标统一使用本地 SVG/PNG，不再从 jsDelivr 动态加载 Font Awesome
 
   logo: "/ChatHFwas.avif",
 
@@ -81,35 +81,13 @@ export default hopeTheme({
       // }
     },
 
-    // 此处开启了很多功能用于演示，你应仅保留用到的功能。
+    // 仅保留站点实际用到的 Markdown 增强能力，减少入口 JS/CSS 体积
     mdEnhance: {
-      align: true,
-      attrs: true,
-      codetabs: true,
       component: true,
-      demo: true,
       figure: true,
       imgLazyload: true,
       imgSize: true,
-      include: true,
       mark: true,
-      stylize: [
-        {
-          matcher: "Recommended",
-          replacer: ({ tag }) => {
-            if (tag === "em")
-              return {
-                tag: "Badge",
-                attrs: { type: "tip" },
-                content: "Recommended",
-              };
-          },
-        },
-      ],
-      sub: true,
-      sup: true,
-      tabs: true,
-      vPre: true,
 
       // 在启用之前安装 chart.js
       // chart: true,
@@ -153,8 +131,48 @@ export default hopeTheme({
     // 如果你需要 PWA。安装 @vuepress/plugin-pwa 并取消下方注释
     pwa: {
       favicon: "/ChatHFwas.avif",
-      cacheHTML: true,
+      // 只预缓存应用外壳，页面与资源改为运行时按需缓存，避免首访后台下载 19MB
+      cacheHTML: false,
       appendBase: true,
+      generateSWConfig: {
+        globPatterns: [
+          "index.html",
+          "404.html",
+          "manifest.webmanifest",
+          "ChatHFwas.avif",
+          "*.svg",
+          "icons8-*.png",
+          "assets/app-*.js",
+          "assets/style-*.css",
+        ],
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "pages",
+              networkTimeoutSeconds: 3,
+              expiration: { maxEntries: 50, maxAgeSeconds: 7 * 24 * 3600 },
+            },
+          },
+          {
+            urlPattern: /\/assets\/.*\.(?:js|css|png|jpe?g|gif|svg|webp|avif)$/i,
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "assets",
+              expiration: { maxEntries: 200, maxAgeSeconds: 30 * 24 * 3600 },
+            },
+          },
+          {
+            urlPattern: /\.(?:png|jpe?g|gif|svg|webp|avif)$/i,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "images",
+              expiration: { maxEntries: 100, maxAgeSeconds: 30 * 24 * 3600 },
+            },
+          },
+        ],
+      },
       apple: {
         icon: "/ChatHFwas.avif",
         statusBarColor: "black",

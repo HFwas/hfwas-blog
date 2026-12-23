@@ -2,6 +2,16 @@ import { defineUserConfig } from "vuepress";
 import theme from "./theme.js";
 import viteBundler from "@vuepress/bundler-vite";
 
+const isProd = process.env.NODE_ENV === "production";
+
+// theme-hope 的 PWA 客户端在动态 import 后才监听 window load，
+// 快网络下可能错过 load 事件导致 service worker 永不注册；在 head 中提前挂载监听。
+const swRegisterScript = `if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+  });
+}`;
+
 export default defineUserConfig({
   base: "/",
 
@@ -25,6 +35,7 @@ export default defineUserConfig({
       // ['meta', {name: "sogou_site_verification",content: "qckdOcBHvZ"}],
       ['meta', {name: "mobile-web-app-capable",content: "yes"}],
       ['meta', {name: "apple-mobile-web-app-capable",content: "yes"}],
+      ...(isProd ? [['script', {}, swRegisterScript] as const] : []),
       // ['script', {}, `var _hmt = _hmt || [];
       //   (function() {
       //     var hm = document.createElement("script");

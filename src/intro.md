@@ -1,5 +1,5 @@
 ---
-icon: circle-info
+icon: /circle-info.svg
 cover: /assets/images/cover3.jpg
 ---
 
