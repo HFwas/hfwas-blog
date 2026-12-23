@@ -14,18 +14,5 @@ export const dev = arraySidebar([
             "5-idea-integration-asprof.md",
             "7-config-access-token-clone.md",
         ],
-    },
-    {
-        text: "错误笔记",
-        icon: "/bug-solid.svg",
-        prefix: "record/",
-        collapsible: false,
-        children: [
-            "20230612-kubectl cp error tar removing leading from member names.md",
-            "20230613-Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured..md",
-            "20230613-HTTP2 stream 1 was not closed cleanly before end of the underlying stream.md",
-            "20230803-REMOTE_ISSUES_FAIL:too many bytes written executing.md",
-            "20240311-exceeds the max of 500kb.md",
-        ],
     }
 ]);
